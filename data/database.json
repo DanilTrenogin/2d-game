@@ -1,0 +1,101 @@
+{
+    "flights": [
+        {
+            "id": 101,
+            "train_id": 1,
+            "train_number": "045А",
+            "destination": "Москва",
+            "platform": 3,
+            "price": 2500.0,
+            "date_time": "2025-09-11 14:30",
+            "status": "По расписанию"
+        },
+        {
+            "id": 102,
+            "train_id": 2,
+            "train_number": "012Е",
+            "destination": "Екатеринбург",
+            "platform": 1,
+            "price": 1450.0,
+            "date_time": "2025-09-11 16:15",
+            "status": "По расписанию"
+        },
+        {
+            "id": 103,
+            "train_id": 3,
+            "train_number": "071Я",
+            "destination": "Казань",
+            "platform": 2,
+            "price": 1900.0,
+            "date_time": "2025-09-11 18:00",
+            "status": "По расписанию"
+        },
+        {
+            "id": 104,
+            "train_id": 4,
+            "train_number": "092И",
+            "destination": "Новосибирск",
+            "platform": 4,
+            "price": 4200.0,
+            "date_time": "2025-09-11 20:45",
+            "status": "По расписанию"
+        },
+        {
+            "id": 105,
+            "train_id": 5,
+            "train_number": "115М",
+            "destination": "Киров",
+            "platform": 2,
+            "price": 1200.0,
+            "date_time": "2025-09-11 22:10",
+            "status": "По расписанию"
+        }
+    ],
+    "orders": [
+        {
+            "id": 9001,
+            "flight_id": 101,
+            "passenger_name": "Иванов И.И.",
+            "tickets_count": 120,
+            "price": 2500.0,
+            "status": "Оплачен",
+            "date": "2025-09-11"
+        },
+        {
+            "id": 9002,
+            "flight_id": 102,
+            "passenger_name": "Петров П.П.",
+            "tickets_count": 210,
+            "price": 1450.0,
+            "status": "Оплачен",
+            "date": "2025-09-11"
+        },
+        {
+            "id": 9003,
+            "flight_id": 103,
+            "passenger_name": "Сидоров С.С.",
+            "tickets_count": 85,
+            "price": 1900.0,
+            "status": "Оплачен",
+            "date": "2025-09-11"
+        },
+        {
+            "id": 9004,
+            "flight_id": 104,
+            "passenger_name": "Кузнецов А.В.",
+            "tickets_count": 65,
+            "price": 4200.0,
+            "status": "Оплачен",
+            "date": "2025-09-11"
+        },
+        {
+            "id": 9005,
+            "flight_id": 105,
+            "passenger_name": "Смирнова Е.Н.",
+            "tickets_count": 40,
+            "price": 1200.0,
+            "status": "Оплачен",
+            "date": "2025-09-11"
+        }
+    ]
+}

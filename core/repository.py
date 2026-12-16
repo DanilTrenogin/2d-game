@@ -9,10 +9,10 @@ from core.models import Train, Flight, TicketOrder, BankGateway
 
 
 class StationRepository:
-    """Репозиторий для управления данными рейсов и заказов в JSON-файле."""
+    
 
     def __init__(self, file_path: str = "data/database.json"):
-        """Инициализирует репозиторий и при необходимости создает начальную БД."""
+        
         self.file_path: str = file_path
         self.gateway = BankGateway(url="https://api.bank.ru/pay")
         self.flights: List[Flight] = []
@@ -21,7 +21,7 @@ class StationRepository:
         self.load()
 
     def _ensure_data_exists(self) -> None:
-        """Создает демонстрационную базу данных, если файл отсутствует."""
+       
         folder = os.path.dirname(self.file_path)
         if folder and not os.path.exists(folder):
             os.makedirs(folder, exist_ok=True)
@@ -46,7 +46,7 @@ class StationRepository:
                 json.dump(initial_data, f, ensure_ascii=False, indent=4)
 
     def load(self) -> None:
-        """Загружает рейсы и заказы из JSON-файла."""
+       
         with open(self.file_path, "r", encoding="utf-8") as f:
             raw = json.load(f)
 
@@ -84,7 +84,7 @@ class StationRepository:
                 self.orders.append(order)
 
     def save(self) -> None:
-        """Сохраняет текущее состояние рейсов и заказов в JSON-файл."""
+        
         data: Dict[str, Any] = {
             "flights": [
                 {
@@ -116,7 +116,7 @@ class StationRepository:
             json.dump(data, f, ensure_ascii=False, indent=4)
 
     def create_order(self, flight_id: int, passenger_name: str, tickets_count: int = 1) -> TicketOrder:
-        """Оформляет и оплачивает новый заказ билета."""
+       
         target_flight = next((fl for fl in self.flights if fl.id == flight_id), None)
         if target_flight is None:
             raise ValueError("Рейс с указанным ID не найден.")
@@ -141,7 +141,7 @@ class StationRepository:
         return order
 
     def refund_order(self, order_id: int) -> bool:
-        """Выполняет возврат билета по идентификатору заказа."""
+       
         for order in self.orders:
             if order.id == order_id:
                 order.refund()
@@ -150,7 +150,7 @@ class StationRepository:
         return False
 
     def update_flight_status(self, flight_id: int, new_status: str, new_platform: int) -> bool:
-        """Обновляет статус и платформу существующего рейса."""
+        
         for fl in self.flights:
             if fl.id == flight_id:
                 fl.update_status(new_status)
@@ -160,7 +160,7 @@ class StationRepository:
         return False
 
     def filter_flights(self, train_query: str = "", platform_query: str = "") -> List[Flight]:
-        """Фильтрует список рейсов по номеру поезда и платформе."""
+        
         res = []
         for fl in self.flights:
             ok_train = train_query.strip().lower() in fl.train.number.lower() if train_query.strip() else True
@@ -170,7 +170,7 @@ class StationRepository:
         return res
 
     def export_to_excel(self, output_path: str = "report.xlsx") -> str:
-        """Экспортирует данные о продажах в Excel с итоговой строкой и круговой диаграммой."""
+       
         wb = Workbook()
         ws = wb.active
         ws.title = "Отчёт по продажам"

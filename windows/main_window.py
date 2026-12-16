@@ -8,10 +8,10 @@ from core.repository import StationRepository
 
 
 class RailwayAppWindow:
-    """Главное окно-навигатор информационной системы железнодорожной станции."""
+    
 
     def __init__(self, root: tk.Tk, repo: StationRepository):
-        """Инициализирует главное окно и отображает стартовое меню."""
+       
         self.root = root
         self.repo = repo
         self.root.title("Информационная система железнодорожной станции")
@@ -24,12 +24,12 @@ class RailwayAppWindow:
         self.show_main_menu()
 
     def _clear_container(self) -> None:
-        """Очищает текущее содержимое окна перед переходом в другой раздел."""
+        
         for widget in self.container.winfo_children():
             widget.destroy()
 
     def show_main_menu(self) -> None:
-        """Отображает главное меню системы (Рисунок 1 из отчёта)."""
+        
         self._clear_container()
         self.root.configure(bg=style.BG_MAIN)
         self.container.configure(bg=style.BG_MAIN)
@@ -62,7 +62,7 @@ class RailwayAppWindow:
             btn.pack(fill="x", pady=6)
 
     def _add_back_button(self) -> None:
-        """Добавляет кнопку возврата в главное меню в нижней части экрана."""
+       
         btn_back = tk.Button(
             self.container,
             text="Назад",
@@ -78,7 +78,7 @@ class RailwayAppWindow:
         btn_back.pack(side="bottom", fill="x", pady=(10, 0))
 
     def show_create_order(self) -> None:
-        """Экран оформления и оплаты нового билета."""
+       
         self._clear_container()
         tk.Label(self.container, text="Оформление билета", font=style.FONT_TITLE, bg=style.BG_MAIN).pack(anchor="w", pady=(0, 15))
 
@@ -122,7 +122,7 @@ class RailwayAppWindow:
         self._add_back_button()
 
     def show_schedule(self) -> None:
-        """Окно просмотра полного расписания рейсов."""
+       
         self._clear_container()
         tk.Label(self.container, text="Расписание рейсов станции", font=style.FONT_TITLE, bg=style.BG_MAIN).pack(anchor="w", pady=(0, 10))
 
@@ -149,7 +149,7 @@ class RailwayAppWindow:
         self._add_back_button()
 
     def show_search_flight(self) -> None:
-        """Окно поиска рейсов по номеру поезда и платформе (Рисунок 2 из отчёта)."""
+       
         self._clear_container()
 
         top_bar = tk.Frame(self.container, bg=style.BG_MAIN)
@@ -186,7 +186,7 @@ class RailwayAppWindow:
         self._add_back_button()
 
     def show_update_flight(self) -> None:
-        """Окно обновления статуса и платформы рейса."""
+       
         self._clear_container()
         tk.Label(self.container, text="Обновить статус рейса", font=style.FONT_TITLE, bg=style.BG_MAIN).pack(anchor="w", pady=(0, 15))
 
@@ -235,7 +235,7 @@ class RailwayAppWindow:
         self._add_back_button()
 
     def show_refund_order(self) -> None:
-        """Окно возврата билета по ID заказа."""
+       
         self._clear_container()
         tk.Label(self.container, text="Возврат билета", font=style.FONT_TITLE, bg=style.BG_MAIN).pack(anchor="w", pady=(0, 15))
 
@@ -262,7 +262,7 @@ class RailwayAppWindow:
         self._add_back_button()
 
     def show_report_preview(self) -> None:
-        """Окно предпросмотра отчёта с таблицей и круговой диаграммой (Рисунок 3 из отчёта)."""
+       
         self._clear_container()
         tk.Label(self.container, text="Предпросмотр отчёта", font=("Segoe UI", 13, "bold"), bg=style.BG_MAIN).pack(anchor="w", pady=(0, 8))
 

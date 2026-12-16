@@ -7,7 +7,7 @@ from core.repository import StationRepository
 
 
 def test_user_and_inheritance():
-    """Проверяет базовый класс User и наследование Passenger и Seller."""
+   
     u = User(1, "Тестов Т.Т.")
     assert u.log_in() is True
 
@@ -22,7 +22,7 @@ def test_user_and_inheritance():
 
 
 def test_train_and_flight():
-    """Проверяет создание поезда, рейса и обновление статуса."""
+    
     tr = Train(id=1, number="045А")
     assert "045А" in tr.get_info()
 
@@ -34,7 +34,7 @@ def test_train_and_flight():
 
 
 def test_payment_and_refund():
-    """Проверяет оплату заказа, работу шлюза, уведомления и возврат."""
+    
     tr = Train(1, "045А")
     fl = Flight(101, "2025-09-11 14:30", 3, tr)
     gw = BankGateway("https://api.bank.ru/pay")
@@ -53,7 +53,7 @@ def test_payment_and_refund():
 
 
 def test_passenger_search():
-    """Проверяет фильтрацию рейсов пассажиром."""
+    
     tr1 = Train(1, "045А")
     tr2 = Train(2, "012Е")
     flights = [
@@ -71,7 +71,7 @@ def test_passenger_search():
 
 
 def test_repository_crud_and_excel(tmp_path):
-    """Проверяет сохранение в JSON, оформление/возврат заказов и экспорт в Excel."""
+    
     db_file = tmp_path / "test_db.json"
     excel_file = tmp_path / "test_report.xlsx"
 
@@ -79,28 +79,28 @@ def test_repository_crud_and_excel(tmp_path):
     assert len(repo.flights) == 5
     assert len(repo.orders) == 5
 
-    # Оформление заказа
+    
     new_order = repo.create_order(flight_id=101, passenger_name="Сидоров А.А.", tickets_count=2)
     assert new_order.status == "Оплачен"
     assert len(repo.orders) == 6
 
-    # Фильтрация
+    
     filtered = repo.filter_flights(train_query="045А", platform_query="3")
     assert len(filtered) == 1
 
-    # Обновление рейса
+    
     assert repo.update_flight_status(101, "Посадка открыта", 5) is True
     assert repo.update_flight_status(9999, "Отправлен", 1) is False
 
-    # Возврат заказа
+    
     assert repo.refund_order(new_order.id) is True
     assert repo.refund_order(99999) is False
 
-    # Экспорт в Excel
+    
     out_xlsx = repo.export_to_excel(str(excel_file))
     assert os.path.exists(out_xlsx)
 
-    # Ошибки валидации при оформлении заказа
+    
     with pytest.raises(ValueError):
         repo.create_order(flight_id=9999, passenger_name="Тест", tickets_count=1)
     with pytest.raises(ValueError):
